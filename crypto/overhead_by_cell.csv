@@ -1,0 +1,9 @@
+setting,complexity,level,runs,msgs_per_task,payload_B_per_task,ed25519_B_per_task,mldsa44_B_per_task,ed25519_overhead_pct,mldsa44_overhead_pct,mldsa44_sign_verify_ms_per_task,em_accuracy,mldsa44_B_per_correct_answer,payload_B_per_correct_answer
+multi_agent,multi_step,full,50,4.84,839,1681,16879,100.4,1912.2,3.98,0.64,26373,1311
+multi_agent,multi_step,short_summary,50,5.44,356,1296,18378,264.5,5068.3,4.45,0.64,28715,556
+multi_agent,single_step,full,50,3.04,592,1118,10664,88.9,1700.8,2.43,0.7,15234,846
+multi_agent,single_step,short_summary,50,4.24,276,1006,14319,264.0,5082.5,3.37,0.6,23866,460
+single_agent,multi_step,full,50,1.64,2557,2898,8048,13.3,214.7,1.52,0.7,11497,3653
+single_agent,multi_step,short_summary,50,3.9,1260,1962,14208,55.7,1027.5,3.1,0.52,27323,2423
+single_agent,single_step,full,50,1.06,2449,2651,5979,8.3,144.2,0.77,0.82,7292,2986
+single_agent,single_step,short_summary,50,2.24,980,1378,8412,40.6,758.1,1.98,0.5,16824,1961
