@@ -22,13 +22,34 @@ COMPLEXITIES = ("single_step", "multi_step")
 # ---------- loading ----------
 def load_results() -> dict:
     """One row per (task, setting, level, mode): the latest successful run."""
-    latest = {}
+    latest, by_run_id = {}, {}
     with open(RESULTS_LOG, encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
             if not r["error"]:
                 latest[(r["task_id"], r["setting"], r["level"], r["mode"])] = r
+                by_run_id[r["run_id"]] = r
+    for r in latest.values():
+        if r["mode"] == "replay":
+            fix_replay_retrieval(r, latest, by_run_id)
     return latest
+
+
+def fix_replay_retrieval(r: dict, latest: dict, by_run_id: dict):
+    """In replay, reused replies come from the frozen full-context run, so the agents that
+    searched never ran and the row's own retrieval stats miss that evidence. Take it from
+    the frozen run: exactly when nothing diverged, and as an upper bound (frozen OR live)
+    when the run diverged after reusing some messages. The row's own value is kept as
+    all_gold_retrieved_live."""
+    source = by_run_id.get(r.get("frozen_run_id")) or \
+        latest.get((r["task_id"], r["setting"], "full", "live"))
+    r["all_gold_retrieved_live"] = r["all_gold_retrieved"]
+    if source is None or r["n_replayed"] == 0:
+        return
+    if r["replay_diverged"]:
+        r["all_gold_retrieved"] = source["all_gold_retrieved"] or r["all_gold_retrieved"]
+    else:
+        r["all_gold_retrieved"] = source["all_gold_retrieved"]
 
 
 def is_long_answer(r: dict) -> bool:

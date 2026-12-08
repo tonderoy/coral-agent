@@ -24,7 +24,8 @@ def finished_keys() -> set:
 
 async def run_task(task, setting, level, mode, transformer, frozen_index):
     bus = MessageBus(level, transformer, MESSAGES_LOG, mode=mode)
-    bus.start_task(task, setting, frozen=frozen_index.get((task["task_id"], setting)))
+    frozen = frozen_index.get((task["task_id"], setting))
+    bus.start_task(task, setting, frozen=frozen)
     system = BUILDERS[setting](task, bus)
     start, text, error = time.time(), "", None
     try:
@@ -44,8 +45,12 @@ async def run_task(task, setting, level, mode, transformer, frozen_index):
         "prediction": prediction, "raw_output": text,
         "em": exact_match(prediction, task["answers"]),
         "f1": f1(prediction, task["answers"]),
+        # Searches made in THIS run. In replay, agents whose replies were reused from the
+        # frozen run never ran, so analyze.py takes retrieval from the frozen run instead.
         "n_searches": len(system.retrieval_calls),
         "all_gold_retrieved": gold <= found,
+        "retrieved_doc_ids": sorted(found),
+        "frozen_run_id": frozen[0]["run_id"] if frozen else None,
         "seconds": round(time.time() - start, 2),
         "error": error, **bus.stats(),
     }
@@ -64,7 +69,7 @@ async def main():
                  for t in [x for x in tasks if x["complexity"] == c][:args.limit]]
 
     levels = LEVELS if args.mode == "live" else ("short_summary",)
-    frozen_index = load_frozen_messages(MESSAGES_LOG) if args.mode == "replay" else {}
+    frozen_index = load_frozen_messages(MESSAGES_LOG, RESULTS_LOG) if args.mode == "replay" else {}
     done = finished_keys()
     RESULTS_LOG.parent.mkdir(parents=True, exist_ok=True)
 
