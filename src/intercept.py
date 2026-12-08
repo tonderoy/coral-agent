@@ -21,18 +21,36 @@ from .levels import Transformer, word_count
 MODES = ("live", "replay")
 
 
-def load_frozen_messages(log_path: Path) -> dict[tuple[str, str], list[dict]]:
+def successful_run_ids(results_path: Path) -> set[str]:
+    """run_ids of full-context live runs that finished without an error."""
+    results_path = Path(results_path)
+    if not results_path.exists():
+        return set()
+    with open(results_path, encoding="utf-8") as f:
+        return {
+            r["run_id"] for r in map(json.loads, f)
+            if not r["error"] and r["level"] == "full" and r["mode"] == "live" and "run_id" in r
+        }
+
+
+def load_frozen_messages(log_path: Path, results_path: Path | None = None
+                         ) -> dict[tuple[str, str], list[dict]]:
     """For replay: the messages of the most recent full-context live run of each
-    (task_id, setting), in the order they were sent."""
+    (task_id, setting), in the order they were sent. If results_path is given, only runs
+    that finished there without an error count, so a crashed or interrupted run is never
+    replayed. Without it (quick checks that write no results), every run counts."""
     log_path = Path(log_path)
     if not log_path.exists():
         return {}
+    usable = successful_run_ids(results_path) if results_path is not None else None
 
     latest: dict[tuple[str, str], tuple[str, list[dict]]] = {}
     with open(log_path, encoding="utf-8") as f:
         for line in f:
             message = json.loads(line)
             if message["level"] != "full" or message["mode"] != "live":
+                continue
+            if usable is not None and message["run_id"] not in usable:
                 continue
             key = (message["task_id"], message["setting"])
             if key not in latest or latest[key][0] != message["run_id"]:
