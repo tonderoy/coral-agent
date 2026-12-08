@@ -1,3 +1,5 @@
 agent-framework
 python-dotenv
 datasets
+cryptography>=50
+matplotlib
