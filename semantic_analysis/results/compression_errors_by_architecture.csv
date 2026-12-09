@@ -1,0 +1,10 @@
+error_category,multi_agent,single_agent
+answer_specificity,1,1
+contextual_information_loss,1,5
+evaluation_mismatch,5,7
+information_distortion,1,0
+missing_key_fact,0,4
+named_entity_loss,0,5
+numerical_information_loss,0,2
+reasoning_or_extraction,0,1
+upstream_evidence_missing,2,0

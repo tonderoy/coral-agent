@@ -1,0 +1,5 @@
+setting,complexity,level,runs,exact_match,f1,semantic_similarity,semantic_std,scored_runs,divergence_rate
+multi_agent,multi_step,short_summary,50,0.66,0.779126050420168,0.8575321207195521,0.2509849811807634,50,0.46
+multi_agent,single_step,short_summary,50,0.62,0.7195355233002292,0.8263323213160038,0.28627861078376954,50,0.4
+single_agent,multi_step,short_summary,50,0.48,0.6,0.7358768373727799,0.3287506645061828,50,0.48
+single_agent,single_step,short_summary,50,0.58,0.6968926237161531,0.7855382360890508,0.3130968837353775,50,0.18

@@ -1,0 +1,5 @@
+setting,complexity,correct,incorrect,partially_correct
+multi_agent,multi_step,0,2,0
+multi_agent,single_step,5,0,3
+single_agent,multi_step,2,5,2
+single_agent,single_step,5,8,3

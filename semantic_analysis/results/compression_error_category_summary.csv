@@ -1,0 +1,10 @@
+error_category,cases,percentage
+evaluation_mismatch,12,34.29
+contextual_information_loss,6,17.14
+named_entity_loss,5,14.29
+missing_key_fact,4,11.43
+answer_specificity,2,5.71
+numerical_information_loss,2,5.71
+upstream_evidence_missing,2,5.71
+reasoning_or_extraction,1,2.86
+information_distortion,1,2.86
