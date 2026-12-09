@@ -75,7 +75,7 @@ Run the analysis scripts from the repository root.
 
 ## Analysis Pipeline
 
-### 1. Semantic Accuracy
+### 1. Answer Similarity (semantic similarity to the reference)
 
 Scripts:
 
@@ -92,12 +92,24 @@ For questions with multiple accepted references, the maximum cosine
 similarity between the prediction and the reference embeddings is
 used as the semantic similarity score.
 
-Semantic similarity is evaluated alongside exact match and F1.
+Semantic similarity is evaluated alongside exact match and F1. It is a
+similarity score, not an accuracy: every prediction receives a score,
+including answers such as "Not found in documents", and the validation
+below shows that mid-range scores (about 0.45-0.55) mix correct and
+incorrect answers. Report it as a supplementary measure next to EM and
+F1, not as a replacement accuracy. Script and file names keep the
+original `semantic_accuracy` naming.
 
 A targeted sample of 30 exact-match failures was selected across
 high, moderate, and low semantic similarity ranges. AI-assisted
 annotations were subsequently reviewed by a human researcher,
 with additional source-review decisions recorded.
+
+Because the sample is stratified by similarity band rather than drawn
+at random, it shows what each band contains but cannot estimate how
+often exact match misjudges answers across all runs. The compression
+error review (section 3) covers every lost answer and is the better
+source for overall rates.
 
 ### 2. Information Retention
 
@@ -134,7 +146,12 @@ Retention metrics are aggregated by experimental condition,
 communication channel, architecture, and individual run.
 
 Associations between retention and answer accuracy are evaluated
-using descriptive comparisons and Spearman correlations.
+using descriptive comparisons and Spearman correlations. Pooled
+correlations mix single- and multi-agent runs, which differ in both
+retention and accuracy, so they are also computed within each setting
+(`results/retention_correlations_by_setting.csv`). Answer retention
+stays correlated with EM within each setting (Spearman 0.53
+multi-agent, 0.66 single-agent).
 
 ### 3. Compression Error Analysis
 
@@ -251,7 +268,7 @@ reproduced by the computational pipeline.
 
 ## Key Findings
 
-### Semantic Accuracy
+### Answer Similarity
 
 Mean semantic similarity for live experimental runs:
 
@@ -346,7 +363,10 @@ The `results/` directory contains:
 - Retention and accuracy correlations
 - Compression error annotation datasets
 - Semantic validation annotation datasets
-- Combined cryptographic efficiency measurements
+- Combined cryptographic efficiency measurements. Signature sizes
+  are deterministic; sign and verify times depend on the machine and
+  come from `crypto/overhead_by_run.csv` (the run behind the paper's
+  Table 5).
 - Final summary tables
 - Figures in PNG and PDF formats
 

@@ -236,4 +236,32 @@ print(correlations[[
     "answer_semantic_similarity"
 ]].round(4).to_string())
 
+# Pooled correlations mix single- and multi-agent runs, which differ
+# in both retention and accuracy, so repeat them within each setting.
+by_setting = []
+
+for setting, group in live_compressed.groupby("setting"):
+    corr = group[correlation_metrics].corr(method="spearman")
+
+    for metric in correlation_metrics[:5]:
+        by_setting.append({
+            "setting": setting,
+            "metric": metric,
+            "n_runs": int(group[[metric, "em"]].dropna().shape[0]),
+            "spearman_em": corr.loc[metric, "em"],
+            "spearman_f1": corr.loc[metric, "f1"],
+            "spearman_answer_similarity":
+                corr.loc[metric, "answer_semantic_similarity"],
+        })
+
+by_setting = pd.DataFrame(by_setting)
+
+by_setting.to_csv(
+    OUTPUT_DIR / "retention_correlations_by_setting.csv",
+    index=False
+)
+
+print("\n--- Spearman Correlations Within Each Setting ---")
+print(by_setting.round(4).to_string(index=False))
+
 print("\nInformation retention summaries saved!")
