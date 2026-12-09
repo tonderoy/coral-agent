@@ -1,0 +1,6 @@
+,em,f1,answer_semantic_similarity
+byte_retention,200,200,200
+mean_semantic_retention,199,199,199
+mean_numerical_retention,155,155,155
+mean_entity_retention,191,191,191
+answer_retention_rate,184,184,184

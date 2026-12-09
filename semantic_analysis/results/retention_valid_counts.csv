@@ -1,0 +1,9 @@
+mode,setting,complexity,level,word_retention,byte_retention,numerical_retention,entity_retention,semantic_retention,answer_retained
+live,multi_agent,multi_step,short_summary,147,147,83,147,147,84
+live,multi_agent,single_step,short_summary,106,106,48,85,106,89
+live,single_agent,multi_step,short_summary,195,195,194,195,195,94
+live,single_agent,single_step,short_summary,112,112,107,112,112,112
+replay,multi_agent,multi_step,short_summary,145,145,86,145,145,87
+replay,multi_agent,single_step,short_summary,96,96,45,77,96,89
+replay,single_agent,multi_step,short_summary,213,213,212,213,213,124
+replay,single_agent,single_step,short_summary,75,75,68,75,75,75

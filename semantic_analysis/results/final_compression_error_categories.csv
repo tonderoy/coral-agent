@@ -1,0 +1,10 @@
+error_category,count
+evaluation_mismatch,13
+contextual_information_loss,6
+named_entity_loss,5
+missing_key_fact,4
+numerical_information_loss,2
+upstream_evidence_missing,2
+answer_specificity,1
+reasoning_or_extraction,1
+information_distortion,1

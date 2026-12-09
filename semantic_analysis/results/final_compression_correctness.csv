@@ -1,0 +1,5 @@
+human_correctness,count,percentage
+correct,13,37.14
+partially_correct,7,20.0
+incorrect,15,42.86
+uncertain,0,0.0
